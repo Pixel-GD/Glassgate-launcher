@@ -8,10 +8,15 @@
     <!-- Weather widget: Open-Meteo forecast for the phone's rough location. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <!-- Locked and Hidden apps ask for face, fingerprint or the screen lock. -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <!-- Optional swipe-down gesture that pulls down notifications or quick settings. -->
+    <uses-permission android:name="android.permission.EXPAND_STATUS_BAR" />
 
-    <!-- Which other apps Glassgate can see: launchable apps, widget providers, and the
-         default phone/messages/browser/camera for the first-run dock. Narrower than
-         QUERY_ALL_PACKAGES, which Play Protect weighs against sideloaded apps. -->
+    <!-- Which other apps Glassgate can see: launchable apps, widget providers, the
+         default phone/messages/browser/camera for the first-run dock, and icon packs
+         (ADW / Nova format). Narrower than QUERY_ALL_PACKAGES, which Play Protect weighs
+         against sideloaded apps. -->
     <queries>
         <intent>
             <action android:name="android.intent.action.MAIN" />
@@ -33,6 +38,12 @@
         </intent>
         <intent>
             <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+        <intent>
+            <action android:name="org.adw.launcher.THEMES" />
+        </intent>
+        <intent>
+            <action android:name="com.novalauncher.THEME" />
         </intent>
     </queries>
 
@@ -68,6 +79,7 @@
         <activity
             android:name=".settings.SettingsActivity"
             android:exported="true"
+            android:launchMode="singleTask"
             android:label="@string/settings_label"
             android:icon="@mipmap/ic_settings"
             android:taskAffinity="com.pixelgd.glassgate.settings"
